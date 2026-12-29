@@ -1,0 +1,76 @@
+name: "QSG Weigh Station Verify"
+description: "Verify release artifacts against QSG Epoch 2, Sigstore Rekor, npm, and GitHub via QSG Weigh Station (with pinned station key fingerprint), or inspect MCP manifests."
+author: "Quorum Seal Group"
+branding:
+  icon: "shield"
+  color: "gray-dark"
+
+inputs:
+  sha256:
+    description: "64-char lowercase SHA-256 digest of the artifact to verify against https://qsgcyber.com/api/verify."
+    required: false
+    default: ""
+  artifact-path:
+    description: "Relative path inside the workspace to an artifact file to hash locally and verify via /api/verify."
+    required: false
+    default: ""
+  npm-package:
+    description: "Optional npm package@version hint (e.g. lodash@4.17.21)."
+    required: false
+    default: ""
+  github-repo:
+    description: "Optional GitHub owner/repo hint (e.g. sigstore/cosign)."
+    required: false
+    default: ""
+  github-tag:
+    description: "Optional GitHub release tag."
+    required: false
+    default: ""
+  fail-on-mismatch:
+    description: "Fail the workflow step (exit 1) when artifact verification returns Does not match or source unavailable (true/false)."
+    required: false
+    default: "true"
+  manifest-path:
+    description: "Optional relative path to an MCP config or tools/list manifest JSON file for VIN Check."
+    required: false
+    default: ""
+  pinned-digest:
+    description: "Optional expected 64-char lowercase SHA-256 canonical manifest digest (VIN Check)."
+    required: false
+    default: ""
+  issue-stamp:
+    description: "Request a stateless 7-day Weigh Station Stamp on VIN Check PASS (true/false)."
+    required: false
+    default: "true"
+  station-url:
+    description: "Weigh Station base URL (defaults to https://qsgcyber.com)."
+    required: false
+    default: "https://qsgcyber.com"
+  fail-on-flag:
+    description: "Fail the workflow step (exit 1) when VIN Check returns FLAG (true/false)."
+    required: false
+    default: "true"
+
+outputs:
+  verdict:
+    description: "MATCHED / DOES NOT MATCH / SOURCE UNAVAILABLE (artifact verify) or PASS / FLAG (VIN Check)."
+  status:
+    description: "Machine-readable status (matched | no_match | source_unavailable)."
+  summary:
+    description: "Human-readable verification summary with source and UTC as-of date."
+  canonical-sha256:
+    description: "SHA-256 digest verified."
+  receipt-request-url:
+    description: "Link to request an opt-in signed receipt on QSG Weigh Station."
+  stamp-token:
+    description: "Signed 7-day Weigh Station Stamp token (VIN Check PASS only)."
+  badge-url:
+    description: "Stateless SVG badge URL (VIN Check PASS only)."
+  verify-url:
+    description: "Stateless stamp proof page URL (VIN Check PASS only)."
+  badge-markdown:
+    description: "Ready-to-paste README Markdown for the dated Weigh Station badge."
+
+runs:
+  using: "node20"
+  main: "src/index.mjs"
