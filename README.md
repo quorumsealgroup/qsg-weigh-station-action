@@ -41,7 +41,13 @@ XRPL boundary: QSG's installed products never call any network. The hosted Weigh
 
 Set `sha256`, or set `artifact-path` to hash a file on the GitHub runner and send only its SHA-256 digest. Optional `npm-package`, `github-repo`, and `github-tag` inputs identify the upstream source. See [action.yml](action.yml) for all inputs and outputs.
 
-When `issue-stamp` is `"true"` (the default), the action sends the MCP manifest to the Weigh Station to obtain a signed stamp. Set it to `"false"` to inspect a manifest without requesting a stamp.
+## Privacy and Data Sent to the Station
+
+The GitHub Action sends your MCP manifest to the Station only when you request a stamp; it is checked and not stored.
+
+Stamps are **on by default** for MCP manifests that pass the inspection. The Station receives the full manifest and any optional `pinned-digest`, because it independently repeats the inspection before signing a stamp. It does not store the manifest. Remove confidential values from your manifest before requesting a stamp. Set `issue-stamp` to `"false"` to inspect the manifest only on the GitHub runner without sending it to the Station.
+
+Artifact verification sends only the artifact's SHA-256 and any `npm-package`, `github-repo`, or `github-tag` you provide. Outside-lookup results may be cached for 30 minutes. If you submit a separate [Request a Check](https://qsgcyber.com/request), that request is kept privately for up to 90 days to review it, then deleted.
 
 ## Tests
 

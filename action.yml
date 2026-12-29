@@ -39,7 +39,7 @@ inputs:
     required: false
     default: ""
   issue-stamp:
-    description: "Request a stateless 7-day Weigh Station Stamp on VIN Check PASS (true/false)."
+    description: "Request a stateless 7-day Weigh Station Stamp on VIN Check PASS (true/false). Default true: sends the full MCP manifest and optional pinned digest to the Station; they are checked and not stored. Set false to keep the manifest on the GitHub runner."
     required: false
     default: "true"
   station-url:
