@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { runVinCheck, MAX_INPUT_BYTES } from "./vin-check.mjs";
 
-export const PINNED_STATION_KEY_FINGERPRINT = "54fbafaada18d49bb177498897f2173db2c64e1417f97843552aaa1af0478b63";
+export const PINNED_STATION_KEY_FINGERPRINT = "f4466dbeb556b3ed7bd5de6e77db6e50f289f87534dbd41aebaed839bff02b78";
 
 function getInput(name, fallback = "") {
   const envKey = "INPUT_" + name.toUpperCase().replace(/ /g, "_");
