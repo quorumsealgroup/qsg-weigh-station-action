@@ -10,12 +10,16 @@ inputs:
     description: "64-char lowercase SHA-256 digest of the artifact to verify against https://qsgcyber.com/api/verify."
     required: false
     default: ""
+  sha512:
+    description: "Optional 128-char lowercase SHA-512 digest (recommended for npm SLSA provenance verification; auto-computed when artifact-path is used)."
+    required: false
+    default: ""
   artifact-path:
     description: "Relative path inside the workspace to an artifact file to hash locally and verify via /api/verify."
     required: false
     default: ""
   npm-package:
-    description: "Optional npm package@version hint (e.g. lodash@4.17.21)."
+    description: "Optional npm package@version hint (e.g. sigstore@5.0.3)."
     required: false
     default: ""
   github-repo:

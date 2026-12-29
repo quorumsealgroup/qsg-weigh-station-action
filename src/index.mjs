@@ -77,16 +77,21 @@ function verifyStampSignatureOffline(token, pubHex) {
 
 async function runArtifactVerifyMode(stationUrl) {
   let sha256 = getInput("sha256").toLowerCase();
+  let sha512 = getInput("sha512").toLowerCase();
   const artifactPath = getInput("artifact-path");
   const npmPkg = getInput("npm-package");
   const githubRepo = getInput("github-repo");
   const githubTag = getInput("github-tag");
   const failOnMismatch = getInput("fail-on-mismatch", "true").toLowerCase() === "true";
 
-  if (!sha256 && artifactPath) {
+  if ((!sha256 || !sha512) && artifactPath) {
     const full = resolveInsideWorkspace(artifactPath);
     const bytes = fs.readFileSync(full);
-    sha256 = crypto.createHash("sha256").update(bytes).digest("hex");
+    if (!sha256) sha256 = crypto.createHash("sha256").update(bytes).digest("hex");
+    if (!sha512) sha512 = crypto.createHash("sha512").update(bytes).digest("hex");
+  }
+  if (sha512 && !/^[0-9a-f]{128}$/.test(sha512)) {
+    throw new Error("sha512 input must be a valid 128-char lowercase hex string.");
   }
   if (!/^[0-9a-f]{64}$/.test(sha256)) {
     throw new Error("Provide a valid 64-char sha256 or artifact-path input.");
@@ -103,6 +108,7 @@ async function runArtifactVerifyMode(stationUrl) {
     },
     body: JSON.stringify({
       sha256,
+      sha512: sha512 || undefined,
       npm: npmPkg || undefined,
       github: githubRepo || undefined,
       tag: githubTag || undefined,
