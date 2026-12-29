@@ -53,9 +53,13 @@ inputs:
 
 outputs:
   verdict:
-    description: "MATCHED / DOES NOT MATCH / SOURCE UNAVAILABLE (artifact verify) or PASS / FLAG (VIN Check)."
+    description: "MATCHED / PARTIAL / REVIEW REQUIRED / DOES NOT MATCH / SOURCE UNAVAILABLE / PLACEHOLDER HASH (artifact verify) or PASS / FLAG (VIN Check)."
   status:
-    description: "Machine-readable status (matched | no_match | source_unavailable)."
+    description: "Machine-readable status (matched | partial | no_match | source_unavailable | review_required | placeholder_hash)."
+  complete:
+    description: "Boolean string (true/false) indicating whether every queried source was reachable."
+  unavailable-sources:
+    description: "Comma-separated list of queried source IDs that were unavailable, if any."
   summary:
     description: "Human-readable verification summary with source and UTC as-of date."
   canonical-sha256:

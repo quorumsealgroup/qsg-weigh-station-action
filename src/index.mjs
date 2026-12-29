@@ -113,17 +113,34 @@ async function runArtifactVerifyMode(stationUrl) {
     throw new Error(`Weigh Station verify failed (HTTP ${resp.status}): ${data.error || "unknown error"}`);
   }
 
-  const verdict = data.status === "matched" ? "MATCHED" : (data.status === "source_unavailable" ? "SOURCE UNAVAILABLE" : "DOES NOT MATCH");
+  const verdictMap = {
+    matched: "MATCHED",
+    partial: "PARTIAL",
+    review_required: "REVIEW REQUIRED",
+    source_unavailable: "SOURCE UNAVAILABLE",
+    placeholder_hash: "PLACEHOLDER HASH",
+    no_match: "DOES NOT MATCH",
+  };
+  // Defensively treat matched + any unavailable source as PARTIAL (fail-closed)
+  const unavailList = Array.isArray(data.unavailable_sources)
+    ? data.unavailable_sources
+    : (Array.isArray(data.results) ? data.results.filter((r) => r && r.status === "source_unavailable").map((r) => r.source) : []);
+  const effectiveStatus = (data.status === "matched" && unavailList.length > 0) ? "partial" : data.status;
+  const complete = typeof data.complete === "boolean" ? data.complete : unavailList.length === 0;
+  const verdict = verdictMap[effectiveStatus] || "DOES NOT MATCH";
+
   setOutput("verdict", verdict);
-  setOutput("status", data.status);
+  setOutput("status", effectiveStatus);
+  setOutput("complete", String(complete));
+  setOutput("unavailable-sources", unavailList.join(","));
   setOutput("summary", data.summary || "");
   setOutput("canonical-sha256", sha256);
-  setOutput("receipt-request-url", data.receipt_request_url || "");
+  setOutput("receipt-request-url", effectiveStatus === "partial" || effectiveStatus === "review_required" ? "" : (data.receipt_request_url || ""));
 
   appendSummary(`### QSG Weigh Station Artifact Verification\n- **Verdict:** ${verdict}\n- **SHA-256:** \`${sha256}\`\n- **Summary:** ${data.summary}\n- **Pinned Station Key Fingerprint:** \`${PINNED_STATION_KEY_FINGERPRINT}\``);
   console.log(`QSG Weigh Station: ${verdict} — ${data.summary}`);
 
-  if (data.status !== "matched" && failOnMismatch) {
+  if (effectiveStatus !== "matched" && failOnMismatch) {
     console.error(`QSG Weigh Station fail-closed: ${verdict} (${data.summary})`);
     process.exit(1);
   }
