@@ -1,5 +1,5 @@
 name: "QSG Weigh Station Verify"
-description: "Verify release artifacts against QSG Epoch 2, Sigstore Rekor, npm, and GitHub via QSG Weigh Station (with pinned station key fingerprint), or inspect MCP manifests."
+description: "Verify release artifacts with QSG Weigh Station against Sigstore Rekor, npm and GitHub, or inspect MCP manifests."
 author: "Quorum Seal Group"
 branding:
   icon: "shield"
