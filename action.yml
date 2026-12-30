@@ -80,5 +80,5 @@ outputs:
     description: "Ready-to-paste README Markdown for the dated Weigh Station badge."
 
 runs:
-  using: "node20"
+  using: "node24"
   main: "src/index.mjs"

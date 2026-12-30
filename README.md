@@ -53,7 +53,7 @@ jobs:
   inspect:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Inspect MCP config
         id: weigh
         uses: QuorumSealGroup/qsg-weigh-station-action@v1
@@ -110,7 +110,6 @@ Receipt eligibility: a receipt requires overall matched, every requested source 
 
 GitHub backoff: when GitHub lookups are paused after a GitHub rate limit, an uncached GitHub lookup returns source_unavailable, the overall result is partial or source_unavailable, and no receipt is issued. Cached signature-verified results are still served.
 
-The coming Action release for this documentation is v1.1.0. It is not published by this change.
 ## Privacy and Data Sent to the Station
 
 The GitHub Action sends your MCP manifest to the Station only when you request a stamp; it is checked and not stored.
